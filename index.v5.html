@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>IELTS Anime Lab｜雅思二次元自學教材</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans CJK TC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top,
+        #ffe6f3 0,
+        #ffe6f3 25%,
+        #f3e5f5 55%,
+        #e1f5fe 100%);
+      position: relative;
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    /* 小星星效果 */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.8) 0, transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.7) 0, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.6) 0, transparent 50%);
+      opacity: 0.6;
+      z-index: -2;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1024px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.08),
+        0 0 0 2px rgba(255,255,255,0.8);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .app::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #ffb6c1, transparent);
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    .app::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle, #b39ddb, transparent);
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    header {
+      padding: 18px 20px;
+      background: linear-gradient(120deg, #ffb6c1, #f48fb1, #b39ddb, #90caf9);
+      color: #fff;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    header h1 span.logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      color: #ec407a;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.96;
+    }
+
+    .anime-tagline {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(4px);
+    }
+
+    .sparkles {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .sparkle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff9c4;
+      box-shadow: 0 0 6px rgba(255,255,255,0.9);
+    }
+
+    main {
+      padding: 16px 18px 18px;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      background: #f8bbd0;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08) inset;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #ad1457;
+      transition: 0.15s ease;
+      font-weight: 600;
+    }
+
+    .tab-btn span.icon {
+      font-size: 1.1rem;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #5e35b1;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-text {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 10px;
+      background: #fff3e0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid #ffe0b2;
+    }
+
+    /* Question cards */
+    .question-card {
+      border-radius: 14px;
+      border: 1px solid #f0e4ff;
+      padding: 12px 12px 10px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff, #fce4ec);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .q-label {
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f8bbd0;
+      color: #880e4f;
+    }
+
+    .q-type {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #ede7f6;
+      color: #4527a0;
+    }
+
+    .q-text {
+      margin: 4px 0 6px;
+      font-size: 0.9rem;
+    }
+
+    .q-context {
+      font-size: 0.85rem;
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin: 4px 0 6px;
+      border-left: 3px solid #f48fb1;
+      white-space: pre-wrap;
+    }
+
+    .q-hint {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    /* Vocab cloze select */
+    .cloze-row {
+      margin: 4px 0 6px;
+      font-size: 0.9rem;
+    }
+
+    .cloze-select {
+      min-width: 130px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      border: 1px solid #ce93d8;
+      background: #fff;
+      font-size: 0.88rem;
+      color: #5e35b1;
+      outline: none;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #ab47bc 50%),
+        linear-gradient(135deg, #ab47bc 50%, transparent 50%);
+      background-position: calc(100% - 14px) 10px, calc(100% - 8px) 10px;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .cloze-select:focus {
+      box-shadow: 0 0 0 2px rgba(171,71,188,0.3);
+    }
+
+    /* Reading options (radio) */
+    .options {
+      margin-top: 4px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .option-label:hover {
+      background: rgba(255, 236, 241, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .option-label input {
+      accent-color: #ec407a;
+    }
+
+    .option-letter {
+      font-weight: 600;
+      min-width: 18px;
+      text-align: center;
+      color: #c2185b;
+    }
+
+    .feedback {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      min-height: 18px;
+    }
+
+    .feedback.good { color: #2e7d32; }
+    .feedback.bad  { color: #c62828; }
+
+    .explanation {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      background: #ede7f6;
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: #4a148c;
+      display: none; /* 作答後才顯示 */
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff80ab, #ba68c8);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(186,104,200,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(186,104,200,0.5);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: #5e35b1;
+      border: 1px solid #ce93d8;
+    }
+
+    .btn-ghost:hover {
+      background: #f3e5f5;
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    .score-panel {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #e3f2fd;
+      color: #0d47a1;
+      display: none;
+    }
+
+    .score-panel.good {
+      background: #e8f5e9;
+      color: #1b5e20;
+    }
+
+    .score-panel.medium {
+      background: #fff8e1;
+      color: #f57f17;
+    }
+
+    .score-panel.bad {
+      background: #ffebee;
+      color: #b71c1c;
+    }
+
+    .advice {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .advice-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      padding: 8px 16px 12px;
+      font-size: 0.75rem;
+      color: #777;
+      text-align: center;
+      border-top: 1px dashed rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.92);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.3rem;
+      }
+      main {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>
+        <span class="logo">✨</span>
+        IELTS Anime Lab｜雅思二次元自學教材
+      </h1>
+      <p>學習目標：朝雅思 9 分滿分前進，練習高頻字彙與閱讀理解（選擇題＋選擇填空）。</p>
+      <div class="anime-tagline">
+        <span>🌸 自學也可以像追番一樣開心 ✨</span>
+        <span class="sparkles">
+          <span class="sparkle-dot"></span>
+          <span class="sparkle-dot"></span>
+          <span class="sparkle-dot"></span>
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="vocab">
+          <span class="icon">🎀</span> 單字選擇填空題 (Vocabulary Cloze)
+        </button>
+        <button class="tab-btn" data-tab="reading">
+          <span class="icon">📖</span> 閱讀理解題 (Reading)
+        </button>
+      </div>
+
+      <!-- Vocab Tab -->
+      <section id="tab-vocab" class="tab-content active">
+        <div class="info-text">
+          ✨ 單字區：<br>
+          將句子中的空格用下拉選單選出最適合的「英文單字」。<br>
+          ✅ 作答後立即告訴你對錯，並「作答後顯示正確解答與中文解析」。
+        </div>
+        <div id="vocab-quiz"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="vocab-grade">
+            <span class="icon">📊</span> 統計單字成績
+          </button>
+          <button class="btn btn-ghost" id="vocab-reset">
+            <span class="icon">🧼</span> 重置單字作答
+          </button>
+        </div>
+
+        <div id="vocab-score" class="score-panel"></div>
+      </section>
+
+      <!-- Reading Tab -->
+      <section id="tab-reading" class="tab-content">
+        <div class="info-text">
+          📚 閱讀區：<br>
+          模擬雅思短文閱讀，考主旨、細節與推論。<br>
+          ✅ 每題作答後立刻顯示對錯＋中文解析，並可統計整體表現。
+        </div>
+        <div id="reading-quiz"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="reading-grade">
+            <span class="icon">📊</span> 統計閱讀成績
+          </button>
+          <button class="btn btn-ghost" id="reading-reset">
+            <span class="icon">🧼</span> 重置閱讀作答
+          </button>
+        </div>
+
+        <div id="reading-score" class="score-panel"></div>
+      </section>
+    </main>
+
+    <footer>
+      互動功能：1. 選擇題作答與立即對答案　
+      2. <strong>作答後顯示正確解答與中文解析</strong>　
+      3. 統計本次答對題數與正確率　
+      4. 依答題結果給出學習建議　
+      5. 分成單字選擇填空／閱讀理解兩個分頁　
+      6. 日本動漫二次元風格呈現 🎌
+    </footer>
+  </div>
+
+  <script>
+    // ====== 題庫設定：雅思高頻字彙（選擇填空型 A：選英文單字） ======
+    const vocabQuestions = [
+      {
+        id: 1,
+        label: "Q1",
+        type: "Vocabulary – Cloze",
+        sentence:
+          "Governments should ______ more funds to public transport instead of building more highways.",
+        chineseHint:
+          "政府應該將更多資金「____」公共運輸，而不是蓋更多高速公路。",
+        options: ["allocate", "store", "waste", "hide"],
+        correct: 0,
+        explanation:
+          "allocate 表示『分配、撥給』資源或預算，是雅思寫作常用字。句意是政府應該「分配」更多經費給大眾運輸。"
+      },
+      {
+        id: 2,
+        label: "Q2",
+        type: "Vocabulary – Cloze",
+        sentence:
+          "The research results were not ______, so further studies are required.",
+        chineseHint:
+          "這份研究結果還不夠「____」，所以需要更多研究。",
+        options: ["temporary", "confusing", "conclusive", "invisible"],
+        correct: 2,
+        explanation:
+          "conclusive 意指『決定性的、足以定論的』，常用於 research results、evidence。這裡是說結果還不足以下定論。"
+      },
+      {
+        id: 3,
+        label: "Q3",
+        type: "Vocabulary – Cloze",
+        sentence:
+          "Many city residents are ______ to use bicycles because they do not feel safe on the roads.",
+        chineseHint:
+          "許多市民「____」使用腳踏車，因為他們覺得在道路上不安全。",
+        options: ["eager", "reluctant", "excited", "punctual"],
+        correct: 1,
+        explanation:
+          "reluctant 是『不情願的、勉強的』，用來描述人對某事的態度，在雅思口說與寫作中很常出現。"
+      },
+      {
+        id: 4,
+        label: "Q4",
+        type: "Vocabulary – Cloze",
+        sentence:
+          "The company introduced flexible working hours to improve employees' work-life ______.",
+        chineseHint:
+          "公司導入彈性工時，以改善員工的「工作與生活____」。",
+        options: ["competition", "retirement", "balance", "account"],
+        correct: 2,
+        explanation:
+          "work-life balance = 工作與生活的平衡，是雅思常見題材（工作、壓力、家庭）。"
+      },
+      {
+        id: 5,
+        label: "Q5",
+        type: "Vocabulary – Cloze",
+        sentence:
+          "Online education has become a ______ alternative to traditional classroom learning.",
+        chineseHint:
+          "線上教育已成為一種「____」的傳統教室學習替代方案。",
+        options: ["dangerous", "boring", "costly", "viable"],
+        correct: 3,
+        explanation:
+          "viable = feasible，表示『可行的』。在寫作 Task 2 提出解決方案時非常好用。"
+      }
+    ];
+
+    // ====== 題庫設定：雅思閱讀理解 ======
+    const readingQuestions = [
+      {
+        id: 1,
+        label: "Q1",
+        type: "Reading – short text",
+        context:
+          "Passage:\nIn recent years, remote work has gained popularity across various industries. " +
+          "While supporters argue that it increases productivity and gives employees more freedom, " +
+          "critics claim that it can lead to social isolation and blurred boundaries between work and personal life.",
+        question: "What is the main idea of this paragraph?",
+        options: [
+          "Remote work is always better than office work.",
+          "Remote work has both advantages and disadvantages.",
+          "Remote work is only suitable for the IT industry.",
+          "Remote work should be banned by governments."
+        ],
+        correct: 1,
+        explanation:
+          "文章同時提到支持者與批評者的觀點，因此主旨是「遠距工作有優點也有缺點」。"
+      },
+      {
+        id: 2,
+        label: "Q2",
+        type: "Reading – detail",
+        context:
+          "Passage:\nMany universities now offer online courses that allow students to study at their own pace. " +
+          "However, some students still prefer traditional lectures because they value face-to-face interaction with professors and classmates.",
+        question: "According to the passage, why do some students prefer traditional lectures?",
+        options: [
+          "Because online courses are too expensive.",
+          "Because they can study at their own pace.",
+          "Because they dislike technology.",
+          "Because they value direct interaction with people in class."
+        ],
+        correct: 3,
+        explanation:
+          "文中直接說明「他們重視與教授及同學的面對面互動」，因此答案為 D。"
+      },
+      {
+        id: 3,
+        label: "Q3",
+        type: "Reading – inference",
+        context:
+          "Passage:\nThe city council has introduced a congestion charge for vehicles entering the downtown area during peak hours. " +
+          "The policy aims to reduce traffic and encourage the use of public transport.",
+        question:
+          "What can be inferred about the city council’s attitude towards public transport?",
+        options: [
+          "They believe public transport is already perfect.",
+          "They want more people to use public transport.",
+          "They plan to remove all parking spaces downtown.",
+          "They think public transport is unsafe."
+        ],
+        correct: 1,
+        explanation:
+          "目標是「鼓勵使用大眾運輸」，可推論市議會希望更多人搭乘公共交通，因此答案為 B。"
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+
+    // ====== 渲染：單字選擇填空 ======
+    function renderVocabCloze(containerId, questions, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      questions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `
+          <span class="q-label">${q.label}</span>
+          <span class="q-type">${q.type}</span>
+        `;
+        card.appendChild(header);
+
+        const contextEl = document.createElement("div");
+        contextEl.className = "q-context";
+        contextEl.textContent = q.sentence;
+        card.appendChild(contextEl);
+
+        if (q.chineseHint) {
+          const hint = document.createElement("div");
+          hint.className = "q-hint";
+          hint.textContent = "提示：" + q.chineseHint;
+          card.appendChild(hint);
+        }
+
+        const clozeRow = document.createElement("div");
+        clozeRow.className = "cloze-row";
+
+        const label = document.createElement("span");
+        label.textContent = "請選擇最適合空格的單字：";
+
+        const select = document.createElement("select");
+        select.className = "cloze-select";
+        select.name = `${prefix}_${index}`;
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "請選擇答案";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        select.appendChild(placeholder);
+
+        q.options.forEach((opt, optIndex) => {
+          const optEl = document.createElement("option");
+          optEl.value = optIndex;
+          optEl.textContent = opt;
+          select.appendChild(optEl);
+        });
+
+        select.addEventListener("change", () => {
+          handleVocabFeedback(prefix, index, q.correct);
+        });
+
+        clozeRow.appendChild(label);
+        clozeRow.appendChild(document.createTextNode(" "));
+        clozeRow.appendChild(select);
+        card.appendChild(clozeRow);
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback-${prefix}-${index}`;
+        card.appendChild(feedback);
+
+        const exp = document.createElement("div");
+        exp.className = "explanation";
+        exp.id = `exp-${prefix}-${index}`;
+        exp.textContent = q.explanation;
+        card.appendChild(exp);
+
+        container.appendChild(card);
+      });
+    }
+
+    // ====== 渲染：閱讀選擇題 ======
+    function renderReadingQuestions(containerId, questions, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      questions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `
+          <span class="q-label">${q.label}</span>
+          <span class="q-type">${q.type}</span>
+        `;
+        card.appendChild(header);
+
+        const contextEl = document.createElement("div");
+        contextEl.className = "q-context";
+        contextEl.textContent = q.context;
+        card.appendChild(contextEl);
+
+        const qtext = document.createElement("p");
+        qtext.className = "q-text";
+        qtext.textContent = q.question;
+        card.appendChild(qtext);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        q.options.forEach((optText, optIndex) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `${prefix}_${index}`;
+          radio.value = optIndex;
+
+          radio.addEventListener("change", () => {
+            handleReadingFeedback(prefix, index, q.correct);
+          });
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = letters[optIndex] + ".";
+
+          const textNode = document.createElement("span");
+          textNode.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textNode);
+          optionsDiv.appendChild(label);
+        });
+
+        card.appendChild(optionsDiv);
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback-${prefix}-${index}`;
+        card.appendChild(feedback);
+
+        const exp = document.createElement("div");
+        exp.className = "explanation";
+        exp.id = `exp-${prefix}-${index}`;
+        exp.textContent = q.explanation;
+        card.appendChild(exp);
+
+        container.appendChild(card);
+      });
+    }
+
+    // ====== 單字：作答後顯示對錯＋解析 ======
+    function handleVocabFeedback(prefix, index, correctIndex) {
+      const feedbackEl = document.getElementById(`feedback-${prefix}-${index}`);
+      const expEl = document.getElementById(`exp-${prefix}-${index}`);
+      const select = document.querySelector(`select[name="${prefix}_${index}"]`);
+
+      if (!select || select.value === "") return;
+
+      const val = parseInt(select.value, 10);
+      const chosenWord = vocabQuestions[index].options[val];
+      const correctWord = vocabQuestions[index].options[correctIndex];
+
+      if (val === correctIndex) {
+        feedbackEl.textContent = `✔ 回答正確！正確答案是「${correctWord}」。`;
+        feedbackEl.className = "feedback good";
+      } else {
+        feedbackEl.textContent = `✘ 回答錯誤。你的答案是「${chosenWord}」，正確答案是「${correctWord}」。`;
+        feedbackEl.className = "feedback bad";
+      }
+
+      expEl.style.display = "block";
+    }
+
+    // ====== 閱讀：作答後顯示對錯＋解析 ======
+    function handleReadingFeedback(prefix, index, correctIndex) {
+      const feedbackEl = document.getElementById(`feedback-${prefix}-${index}`);
+      const expEl = document.getElementById(`exp-${prefix}-${index}`);
+      const selected = document.querySelector(
+        `input[name="${prefix}_${index}"]:checked`
+      );
+
+      if (!selected) return;
+
+      const val = parseInt(selected.value, 10);
+      if (val === correctIndex) {
+        feedbackEl.textContent = `✔ 回答正確！正確答案是 ${letters[correctIndex]}。`;
+        feedbackEl.className = "feedback good";
+      } else {
+        feedbackEl.textContent = `✘ 回答錯誤。你的答案是 ${letters[val]}，正確答案是 ${letters[correctIndex]}。`;
+        feedbackEl.className = "feedback bad";
+      }
+
+      expEl.style.display = "block";
+    }
+
+    // ====== 整體成績統計與學習建議 ======
+    function gradeSection(prefix, questions, scorePanelId, sectionName) {
+      let correct = 0;
+      let attempted = 0;
+
+      questions.forEach((q, index) => {
+        if (prefix === "vocab") {
+          const select = document.querySelector(
+            `select[name="${prefix}_${index}"]`
+          );
+          if (select && select.value !== "") {
+            attempted++;
+            const value = parseInt(select.value, 10);
+            if (value === q.correct) correct++;
+          }
+        } else {
+          const selected = document.querySelector(
+            `input[name="${prefix}_${index}"]:checked`
+          );
+          if (selected) {
+            attempted++;
+            const value = parseInt(selected.value, 10);
+            if (value === q.correct) correct++;
+          }
+        }
+      });
+
+      const total = questions.length;
+      const percent = total === 0 ? 0 : Math.round((correct / total) * 100);
+      const panel = document.getElementById(scorePanelId);
+
+      panel.style.display = "block";
+      panel.classList.remove("good", "medium", "bad");
+
+      let levelClass = "medium";
+      if (percent >= 80) levelClass = "good";
+      else if (percent < 60) levelClass = "bad";
+      panel.classList.add(levelClass);
+
+      const advice = getAdvice(sectionName, percent);
+      panel.innerHTML = `
+        <div><strong>${sectionName} 成績：</strong> ${correct} / ${total} 題正確（約 ${percent}%）</div>
+        <div class="advice">
+          <div class="advice-title">學習建議：</div>
+          <div>${advice}</div>
+          <div style="margin-top:4px;opacity:0.8;">
+            小提醒：穩定維持在 80% 以上，就更有機會在雅思拿到 7.5–9 分喔！
+          </div>
+        </div>
+      `;
+    }
+
+    function getAdvice(sectionName, percent) {
+      if (percent >= 85) {
+        return `${sectionName} 表現非常好，已經接近雅思高分段。可以多練不同題型，並刻意練習做題速度與穩定度。`;
+      } else if (percent >= 65) {
+        return `${sectionName} 基礎不錯，但還有進步空間。建議針對錯題整理「錯題本」，記錄關鍵單字與句型，再反覆複習。`;
+      } else {
+        return `${sectionName} 目前正確率偏低，先不要氣餒。建議先加強核心字彙與基本文法句型，再回來做這類訓練，並縮小範圍分主題練。`;
+      }
+    }
+
+    // ====== 重置某一區 ======
+    function resetSection(prefix, questions, scorePanelId) {
+      questions.forEach((q, index) => {
+        if (prefix === "vocab") {
+          const select = document.querySelector(
+            `select[name="${prefix}_${index}"]`
+          );
+          if (select) {
+            select.value = "";
+          }
+        } else {
+          const radios = document.querySelectorAll(
+            `input[name="${prefix}_${index}"]`
+          );
+          radios.forEach(r => (r.checked = false));
+        }
+
+        const feedbackEl = document.getElementById(`feedback-${prefix}-${index}`);
+        const expEl = document.getElementById(`exp-${prefix}-${index}`);
+        if (feedbackEl) {
+          feedbackEl.textContent = "";
+          feedbackEl.className = "feedback";
+        }
+        if (expEl) {
+          expEl.style.display = "none";
+        }
+      });
+
+      const panel = document.getElementById(scorePanelId);
+      if (panel) {
+        panel.style.display = "none";
+        panel.textContent = "";
+      }
+    }
+
+    // ====== 分頁切換 ======
+    function setupTabs() {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+
+          tabButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          tabContents.forEach(c => {
+            c.classList.toggle("active", c.id === `tab-${target}`);
+          });
+        });
+      });
+    }
+
+    // ====== 初始化 ======
+    document.addEventListener("DOMContentLoaded", () => {
+      renderVocabCloze("vocab-quiz", vocabQuestions, "vocab");
+      renderReadingQuestions("reading-quiz", readingQuestions, "reading");
+      setupTabs();
+
+      document
+        .getElementById("vocab-grade")
+        .addEventListener("click", () =>
+          gradeSection("vocab", vocabQuestions, "vocab-score", "單字")
+        );
+      document
+        .getElementById("vocab-reset")
+        .addEventListener("click", () =>
+          resetSection("vocab", vocabQuestions, "vocab-score")
+        );
+
+      document
+        .getElementById("reading-grade")
+        .addEventListener("click", () =>
+          gradeSection("reading", readingQuestions, "reading-score", "閱讀")
+        );
+      document
+        .getElementById("reading-reset")
+        .addEventListener("click", () =>
+          resetSection("reading", readingQuestions, "reading-score")
+        );
+    });
+  </script>
+</body>
+</html>
